@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --aero-orange: #ff7900;
+    --aero-orange-soft: #ffa64d;
+    --aero-orange-pale: #fff1e3;
+    --aero-white: #ffffff;
+    --aero-cool: #f7f9fc;
+    --aero-slate: #263746;
+    --aero-silver: #e9edf0;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: light;
+    background-color: var(--aero-white);
+    color: var(--aero-slate);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--aero-orange);
+    outline-offset: 2px;
+  }
+}
+
+/* Precision engineering range sliders */
+input[type='range'].avi-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: #d8e0e7;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].avi-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 18px;
+  border-radius: 3px;
+  background: #ff7900;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(38, 55, 70, 0.28);
+  cursor: pointer;
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease;
+}
+
+input[type='range'].avi-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+  background: #e86d00;
+}
+
+input[type='range'].avi-slider::-moz-range-thumb {
+  width: 14px;
+  height: 18px;
+  border-radius: 3px;
+  background: #ff7900;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(38, 55, 70, 0.28);
+  cursor: pointer;
+}
+
+/* Subtle engineering blueprint background grid for visualization stages */
+.aero-lab-grid {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(38, 55, 70, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(38, 55, 70, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
